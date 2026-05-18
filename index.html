@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI as a Divisive Topic: Faculty Activity Studio</title>
+  <meta name="description" content="A GitHub Pages-ready faculty development activity for turning AI controversies into pedagogical opportunities.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <nav class="topbar" aria-label="Primary">
+      <a class="brand" href="#top" aria-label="AI as a Divisive Topic home">
+        <span class="brand-mark" aria-hidden="true">AI</span>
+        <span>Divisive Topic Studio</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#activity">Activity</a>
+        <a href="#scenarios">Scenarios</a>
+        <a href="#builder">Assignment Builder</a>
+        <a href="#facilitator">Facilitator Guide</a>
+      </div>
+    </nav>
+    <section id="top" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Faculty development activity for K-12 and higher education</p>
+        <h1>Use AI controversy as a civic and pedagogical opportunity.</h1>
+        <p class="lede">This interactive studio turns the article's topics into provocative scenarios, deep dives, reflective pauses, and assignment-design prompts. Faculty can discuss the tensions first, then design student learning experiences that treat AI as a contested social issue rather than only a tool to permit or ban.</p>
+        <div class="hero-actions" role="group" aria-label="Hero actions">
+          <a class="button primary" href="#scenarios">Explore scenarios</a>
+          <a class="button" href="#builder">Build an assignment</a>
+        </div>
+      </div>
+      <div class="hero-card" aria-label="Session snapshot">
+        <h2>Session snapshot</h2>
+        <dl>
+          <div><dt>Best for</dt><dd>Department meetings, PD days, graduate teaching seminars, policy workshops</dd></div>
+          <div><dt>Format</dt><dd>Individual reflection, small-group deliberation, assignment studio, gallery walk</dd></div>
+          <div><dt>Time</dt><dd>45, 75, or 120 minutes</dd></div>
+          <div><dt>Output</dt><dd>A faculty-created assignment plan with student-facing discussion protocols</dd></div>
+        </dl>
+      </div>
+    </section>
+  </header>
+
+  <main id="main">
+    <section class="section intro-grid" id="activity" aria-labelledby="activityTitle">
+      <div>
+        <p class="eyebrow">How the activity works</p>
+        <h2 id="activityTitle">From controversy to constructive design</h2>
+        <p>Each scenario asks faculty to work through four moves: identify the real tension, examine evidence, practice reflective disagreement, and design a student task that makes room for multiple defensible positions.</p>
+      </div>
+      <div class="process" aria-label="Four-part process">
+        <article>
+          <span>1</span>
+          <h3>Trigger</h3>
+          <p>Open with a scenario that makes the stakes visible without demanding one correct answer.</p>
+        </article>
+        <article>
+          <span>2</span>
+          <h3>Evidence</h3>
+          <p>Use the linked sources to complicate first impressions and introduce credible disagreement.</p>
+        </article>
+        <article>
+          <span>3</span>
+          <h3>Reflection</h3>
+          <p>Pause for private writing before public conversation so participants can name assumptions and uncertainty.</p>
+        </article>
+        <article>
+          <span>4</span>
+          <h3>Design</h3>
+          <p>Translate the faculty conversation into a student assignment with guardrails, roles, and assessment criteria.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section scenario-shell" id="scenarios" aria-labelledby="scenarioTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Article-derived scenarios</p>
+          <h2 id="scenarioTitle">Choose a tension to teach</h2>
+          <p>Filter, open a scenario, save notes, and add promising cards to the assignment builder.</p>
+        </div>
+        <div class="scenario-actions">
+          <button class="button" id="randomScenario">Random scenario</button>
+          <button class="button subtle" id="resetFilters">Reset filters</button>
+        </div>
+      </div>
+
+      <div class="filters" aria-label="Scenario filters">
+        <label>
+          <span>Search</span>
+          <input type="search" id="searchInput" placeholder="Try privacy, rural, assessment, jobs...">
+        </label>
+        <label>
+          <span>Audience</span>
+          <select id="audienceFilter">
+            <option value="all">All audiences</option>
+          </select>
+        </label>
+        <label>
+          <span>Domain</span>
+          <select id="domainFilter">
+            <option value="all">All domains</option>
+          </select>
+        </label>
+        <label>
+          <span>Classroom move</span>
+          <select id="moveFilter">
+            <option value="all">All moves</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="result-row" aria-live="polite">
+        <span id="resultCount">0 scenarios</span>
+        <span>Tip: open a card, then use "Add to builder" to combine issues into a student assignment.</span>
+      </div>
+
+      <div class="scenario-layout">
+        <div class="cards" id="scenarioCards" aria-label="Scenario cards"></div>
+        <aside class="detail-panel" id="detailPanel" aria-live="polite" aria-label="Scenario details">
+          <div class="empty-state">
+            <h3>Select a scenario</h3>
+            <p>The details panel will show the provocative scenario, deep dive, reflective prompt, discussion questions, assignment seed, notes area, and source links.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section builder" id="builder" aria-labelledby="builderTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Assignment builder</p>
+          <h2 id="builderTitle">Turn several tensions into a student learning experience</h2>
+          <p>Select scenarios above, then generate a draft assignment plan. Everything runs in the browser; notes are stored only on this device unless exported.</p>
+        </div>
+        <button class="button subtle" id="clearSelected">Clear selected</button>
+      </div>
+
+      <div class="builder-grid">
+        <div class="builder-panel">
+          <h3>Selected tensions</h3>
+          <div id="selectedList" class="selected-list"><p class="muted">No scenarios selected yet.</p></div>
+        </div>
+        <form class="builder-form" id="assignmentForm">
+          <label>
+            <span>Course, grade band, or program</span>
+            <input id="courseContext" type="text" placeholder="Example: Grade 11 civics, first-year writing, nursing ethics">
+          </label>
+          <label>
+            <span>Student product</span>
+            <select id="studentProduct">
+              <option>Structured academic controversy plus reflection</option>
+              <option>Policy memo for a real stakeholder</option>
+              <option>Evidence map and annotated source set</option>
+              <option>Role-played public hearing</option>
+              <option>Comparative AI audit</option>
+              <option>Podcast, poster, or public explainer</option>
+            </select>
+          </label>
+          <label>
+            <span>AI use rule</span>
+            <select id="aiUseRule">
+              <option>Two-lane: one AI-supported phase and one AI-resistant phase</option>
+              <option>AI permitted only for brainstorming, with disclosure</option>
+              <option>AI prohibited during evidence analysis</option>
+              <option>AI required for comparison and critique</option>
+              <option>Students propose and justify their own AI-use policy</option>
+            </select>
+          </label>
+          <label>
+            <span>Discussion protocol</span>
+            <select id="discussionProtocol">
+              <option>Structured academic controversy</option>
+              <option>Stakeholder role-play</option>
+              <option>Jigsaw source review</option>
+              <option>Town hall with evidence keepers</option>
+              <option>Four corners continuum debate</option>
+              <option>Gallery walk and peer critique</option>
+            </select>
+          </label>
+          <label>
+            <span>Time available</span>
+            <select id="timeAvailable">
+              <option>One class period</option>
+              <option>Two class periods</option>
+              <option>One week module</option>
+              <option>Multi-week project</option>
+            </select>
+          </label>
+          <label>
+            <span>Non-negotiable learning goal</span>
+            <input id="learningGoal" type="text" placeholder="Example: students must use counterargument fairly">
+          </label>
+          <div class="form-actions">
+            <button class="button primary" type="submit">Generate assignment plan</button>
+            <button class="button" type="button" id="copyPlan">Copy plan</button>
+            <button class="button" type="button" id="downloadPlan">Download plan</button>
+          </div>
+        </form>
+      </div>
+      <textarea id="assignmentOutput" class="assignment-output" aria-label="Generated assignment plan" placeholder="Your generated assignment plan will appear here."></textarea>
+    </section>
+
+    <section class="section facilitator" id="facilitator" aria-labelledby="facilitatorTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Facilitator guide</p>
+          <h2 id="facilitatorTitle">Run this as a faculty conversation</h2>
+        </div>
+      </div>
+      <div class="facilitator-grid">
+        <article>
+          <h3>45-minute sprint</h3>
+          <ol>
+            <li>5 min: silent quickwrite on a personal AI teaching dilemma.</li>
+            <li>15 min: small groups discuss one scenario using evidence links.</li>
+            <li>15 min: redesign one assignment moment.</li>
+            <li>10 min: share one guardrail and one open question.</li>
+          </ol>
+        </article>
+        <article>
+          <h3>75-minute workshop</h3>
+          <ol>
+            <li>10 min: framing and norms for disagreement.</li>
+            <li>20 min: scenario deep dive with source jigsaw.</li>
+            <li>25 min: assignment builder studio.</li>
+            <li>20 min: gallery walk and peer critique.</li>
+          </ol>
+        </article>
+        <article>
+          <h3>120-minute institute</h3>
+          <ol>
+            <li>15 min: map local anxieties and policy constraints.</li>
+            <li>35 min: scenario role-play across stakeholder positions.</li>
+            <li>35 min: draft assignments and rubrics.</li>
+            <li>20 min: stress-test for equity, accessibility, and academic integrity.</li>
+            <li>15 min: commitments and next steps.</li>
+          </ol>
+        </article>
+      </div>
+      <div class="norms">
+        <h3>Suggested conversation norms</h3>
+        <p>Use claims with evidence, separate people from positions, name uncertainty, paraphrase a view before challenging it, and design for student safety without removing intellectual friction.</p>
+      </div>
+      <div class="export-row">
+        <button class="button" id="exportNotes">Export all scenario notes</button>
+        <button class="button" id="printPage">Print or save as PDF</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Built as a static website. Host on GitHub Pages by uploading these files to a repository and enabling Pages.</p>
+    <p class="small">Source article: Monroe and Watkins, "Using AI as a Divisive Topic to Create Pedagogical Opportunities." Scenario text is paraphrased and expanded for faculty development use.</p>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
